@@ -12,8 +12,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - name: Select the repository object format
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "${#CANDIDATE_SHA}" -eq 64 ]; then
+            echo 'GIT_DEFAULT_HASH=sha256' >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Run the warehouse and Factory checks
         run: python3 -m unittest discover -s tests -v
