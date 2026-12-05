@@ -12,6 +12,7 @@ const stageNames = {
   evaluation: '独立評価', evaluating: '独立評価', evaluated: '評価済み',
   proposed: '候補を記録', agent_completed: 'Codex の実装が終了', coded: '変更をコミット',
   publishing: 'PR の作成', published: 'ドラフト PR を記録', verifying: '検証中', completed: '完了',
+  manual_handoff: '担当者が引き継ぎ',
 };
 const scenarios = { base: '基準', downside: '下振れ', severe: '深刻' };
 const attention = new Set(['awaiting_approval', 'failed', 'stopped']);
@@ -458,6 +459,7 @@ function receivablesTable(receivables) {
 function renderReview() {
   if (!snapshot) return;
   const review = snapshot.review;
+  one('#download-review').disabled = !review?.scenarios?.length;
   const key = JSON.stringify([review, snapshot.review_error, scenarioId]);
   if (key === reviewKey) return;
   reviewKey = key;
@@ -491,6 +493,21 @@ function renderReview() {
   for (const item of trace.children) item.open = opened.has(item.dataset.disclosure);
   element.replaceChildren(reviewHeader(review, shown), facts, totals, data, trace);
   if (selectedScenario) [...element.querySelectorAll('[data-scenario]')].find((item) => item.dataset.scenario === selectedScenario)?.focus({ preventScroll: true });
+}
+
+function downloadReview() {
+  const review = snapshot?.review;
+  if (!review?.scenarios?.length) return;
+  const fileName = String(review.case_id).replace(/[^a-z0-9_-]+/gi, '-') || 'review';
+  const blob = new Blob([JSON.stringify(review, null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = node('a');
+  link.href = url;
+  link.download = fileName + '-' + String(review.package_hash).slice(0, 12) + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function refreshState() {
@@ -586,6 +603,7 @@ one('#review-content').addEventListener('click', (event) => {
   scenarioId = button.dataset.scenario;
   renderReview();
 });
+one('#download-review').addEventListener('click', downloadReview);
 
 for (const button of document.querySelectorAll('[data-dismiss]')) {
   button.addEventListener('click', () => document.getElementById(button.dataset.dismiss).close());

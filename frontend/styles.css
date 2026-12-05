@@ -124,6 +124,7 @@ h3 { font-size: .92rem; }
 .disclosure summary { cursor: pointer; font-size: .82rem; font-weight: 650; }
 .diff { overflow: auto; max-height: 334px; padding: 10px; background: #f6f8fb; border-radius: 5px; font-size: .74rem; }
 
+.review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .dataset-label { padding: 4px 9px; border: 1px solid #d3ddea; border-radius: 6px; color: var(--subtle); font-size: .8rem; white-space: nowrap; }
 .review-controls { display: flex; justify-content: space-between; align-items: center; gap: 9px; flex-wrap: wrap; }
 .review-meta { padding: 10px 18px; border-bottom: 1px solid #edf1f7; }
