@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case_id": "warehouse-2027",
+  "currency": "JPY",
+  "as_of": "2026-12-31",
+  "contracts": [
+    {"contract_id": "ROBOT-A", "version": 1, "rights_confirmed": true, "evidence_ref": "synthetic:contracts/ROBOT-A/v1#receivables"},
+    {"contract_id": "ROBOT-B", "version": 1, "rights_confirmed": true, "evidence_ref": "synthetic:contracts/ROBOT-B/v1#receivables"},
+    {"contract_id": "ROBOT-C", "version": 1, "rights_confirmed": true, "evidence_ref": "synthetic:contracts/ROBOT-C/v1#receivables"},
+    {"contract_id": "ROBOT-D", "version": 1, "rights_confirmed": false, "evidence_ref": "synthetic:contracts/ROBOT-D/v1#pending"}
+  ],
+  "invoices": [
+    {"invoice_id": "A-01", "contract_id": "ROBOT-A", "issued_on": "2026-12-20", "due_on": "2027-01-20", "amount_minor": 700000, "evidence_ref": "synthetic:invoices/A-01"},
+    {"invoice_id": "A-02", "contract_id": "ROBOT-A", "issued_on": "2026-12-20", "due_on": "2027-02-20", "amount_minor": 700000, "evidence_ref": "synthetic:invoices/A-02"},
+    {"invoice_id": "A-03", "contract_id": "ROBOT-A", "issued_on": "2026-12-20", "due_on": "2027-03-20", "amount_minor": 700000, "evidence_ref": "synthetic:invoices/A-03"},
+    {"invoice_id": "A-04", "contract_id": "ROBOT-A", "issued_on": "2026-12-20", "due_on": "2027-04-20", "amount_minor": 700000, "evidence_ref": "synthetic:invoices/A-04"},
+    {"invoice_id": "B-01", "contract_id": "ROBOT-B", "issued_on": "2026-12-20", "due_on": "2027-01-20", "amount_minor": 320000, "evidence_ref": "synthetic:invoices/B-01"},
+    {"invoice_id": "C-02", "contract_id": "ROBOT-C", "issued_on": "2026-12-20", "due_on": "2027-02-20", "amount_minor": 100000, "evidence_ref": "synthetic:invoices/C-02"},
+    {"invoice_id": "C-03", "contract_id": "ROBOT-C", "issued_on": "2026-12-20", "due_on": "2027-03-20", "amount_minor": 100000, "evidence_ref": "synthetic:invoices/C-03"},
+    {"invoice_id": "D-01", "contract_id": "ROBOT-D", "issued_on": "2026-12-20", "due_on": "2027-01-20", "amount_minor": 900000, "evidence_ref": "synthetic:invoices/D-01"}
+  ],
+  "cash_events": [
+    {"source": "synthetic-ledger", "event_id": "B-DEPOSIT", "invoice_id": "B-01", "received_on": "2026-12-28", "recorded_on": "2026-12-29", "amount_minor": 20000, "evidence_ref": "synthetic:ledger/B-DEPOSIT"},
+    {"source": "synthetic-ledger", "event_id": "A-PARTIAL", "invoice_id": "A-01", "received_on": "2027-01-20", "recorded_on": "2027-01-21", "amount_minor": 100000, "evidence_ref": "synthetic:ledger/A-PARTIAL"}
+  ],
+  "scenarios": {
+    "base": {"delayed_invoice_ids": [], "loss_invoice_ids": []},
+    "downside": {"delayed_invoice_ids": ["B-01"], "loss_invoice_ids": []},
+    "severe": {"delayed_invoice_ids": ["A-01"], "loss_invoice_ids": ["B-01"]}
+  },
+  "waterfall": {
+    "opening_reserve_minor": 100000,
+    "reserve_target_minor": 150000,
+    "schedule": [
+      {"period": "2027-01", "fees_minor": 100000, "senior_interest_minor": 100000, "senior_principal_minor": 600000, "junior_interest_minor": 20000, "junior_principal_minor": 80000},
+      {"period": "2027-02", "fees_minor": 100000, "senior_interest_minor": 75000, "senior_principal_minor": 525000, "junior_interest_minor": 20000, "junior_principal_minor": 80000},
+      {"period": "2027-03", "fees_minor": 100000, "senior_interest_minor": 50000, "senior_principal_minor": 450000, "junior_interest_minor": 20000, "junior_principal_minor": 80000},
+      {"period": "2027-04", "fees_minor": 100000, "senior_interest_minor": 25000, "senior_principal_minor": 475000, "junior_interest_minor": 20000, "junior_principal_minor": 80000}
+    ]
+  }
+}

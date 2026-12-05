@@ -1,0 +1,22 @@
+{
+  "scenario_id": "downside",
+  "actuals_minor": {
+    "2027-01": 700000,
+    "2027-02": 1100000,
+    "2027-03": 800000,
+    "2027-04": 700000
+  },
+  "expected_first_row": {
+    "period": "2027-01",
+    "collections_minor": 700000,
+    "reserve_draw_minor": 100000,
+    "fees_paid_minor": 100000,
+    "senior_paid_minor": 700000,
+    "junior_paid_minor": 0,
+    "reserve_funding_minor": 0,
+    "residual_minor": 0,
+    "junior_unpaid_minor": 100000,
+    "reserve_ending_minor": 0,
+    "dscr": 0.75
+  }
+}
