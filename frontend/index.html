@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Capital Compiler · Software Factory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="header-content">
+      <a class="brand" href="#runs" aria-label="Capital Compiler 実行モニター">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Capital Compiler</span>
+      </a>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <a href="#runs" data-view="runs" aria-current="page">実行モニター</a>
+        <a href="#review" data-view="review">案件レビュー</a>
+      </nav>
+      <span id="connection" class="connection" role="status">接続中</span>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <section id="runs-view" aria-labelledby="runs-title">
+      <div class="page-heading">
+        <div>
+          <p class="product-name">Steel Street</p>
+          <h1 id="runs-title">Software Factory</h1>
+        </div>
+        <button class="button primary" type="button" id="open-comparison">比較を作成</button>
+      </div>
+
+      <div id="work-summary" class="summary-grid" aria-label="実行状況">
+        <button class="summary-card urgent" type="button" data-summary-filter="attention">
+          <span>要判断</span>
+          <strong id="attention-count">–</strong>
+        </button>
+        <div class="summary-card">
+          <span>処理中</span>
+          <strong id="running-count">–</strong>
+        </div>
+        <div class="summary-card">
+          <span>待機中</span>
+          <strong id="queued-count">–</strong>
+        </div>
+        <div class="summary-card model-card">
+          <div>
+            <span>現在のモデル</span>
+            <strong id="active-delay">–</strong>
+            <span class="model-version mono" id="active-version"></span>
+          </div>
+          <button class="button small" id="open-rollback" type="button" disabled>版を戻す</button>
+        </div>
+      </div>
+
+      <div class="monitor-layout">
+        <section class="panel run-list-panel" aria-labelledby="queue-title">
+          <div class="panel-header queue-header">
+            <h2 id="queue-title">実行一覧</h2>
+            <div class="segments" id="run-filters" role="group" aria-label="実行の絞り込み">
+              <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+              <button type="button" data-filter="attention" aria-pressed="false">要判断</button>
+              <button type="button" data-filter="development" aria-pressed="false">開発</button>
+              <button type="button" data-filter="factory" aria-pressed="false">モデル比較</button>
+            </div>
+          </div>
+          <ul class="run-list" id="run-list"><li class="empty">実行情報を取得しています。</li></ul>
+        </section>
+
+        <section class="panel detail-panel" id="run-detail" aria-label="実行詳細">
+          <div class="panel-header"><h2>実行詳細</h2></div>
+          <p class="empty">実行を選ぶと詳細を表示します。</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="review-view" aria-labelledby="review-title" hidden>
+      <div class="page-heading review-heading">
+        <div>
+          <p class="product-name">倉庫ロボットの固定払い債権</p>
+          <h1 id="review-title">案件レビュー</h1>
+        </div>
+        <span class="dataset-label">合成データ</span>
+      </div>
+      <div class="panel" id="review-content"><p class="empty">審査資料を取得しています。</p></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="compare-dialog" aria-labelledby="compare-title">
+    <form id="compare-form">
+      <div class="dialog-heading"><h2 id="compare-title">モデル比較を作成</h2></div>
+      <label for="comparison-source">候補の作成方法</label>
+      <select id="comparison-source" name="source">
+        <option value="manual">入金遅延の月数を指定</option>
+        <option value="codex">Codex に候補を生成させる</option>
+      </select>
+      <div class="field-group" id="delay-field">
+        <label for="delay-months">入金遅延（月）</label>
+        <input id="delay-months" name="delay" type="number" min="1" max="3" step="1" value="1" required>
+      </div>
+      <p class="form-error" id="comparison-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button" data-dismiss="compare-dialog">キャンセル</button>
+        <button type="submit" class="button primary">比較を実行</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="operator-dialog" aria-labelledby="operator-title">
+    <form id="operator-form">
+      <div class="dialog-heading"><h2 id="operator-title"></h2></div>
+      <p id="operator-context" class="dialog-context"></p>
+      <label for="operator-name">担当者名</label>
+      <input id="operator-name" name="actor" autocomplete="name" maxlength="100" required>
+      <p class="form-error" id="operator-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button" data-dismiss="operator-dialog">キャンセル</button>
+        <button type="submit" class="button primary" id="operator-submit">承認する</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

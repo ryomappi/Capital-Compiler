@@ -1,0 +1,21 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the warehouse and Factory checks
+        run: python3 -m unittest discover -s tests -v
+      - name: Check the dashboard script
+        run: node --check frontend/app.js
