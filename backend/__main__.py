@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -15,7 +17,8 @@ from .web import public_run, refresh_run, serve
 
 def parser():
     app = argparse.ArgumentParser(prog="python3 -m backend")
-    app.add_argument("--db", type=Path, default=PROJECT / ".capital" / "state.sqlite3")
+    state_home = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
+    app.add_argument("--db", type=Path, default=state_home / "capital-compiler" / "state.sqlite3")
     commands = app.add_subparsers(dest="command", required=True)
     review = commands.add_parser("review", help="合成案件の審査パッケージを出力")
     review.add_argument("--case", type=Path, default=CASE_PATH)
@@ -104,6 +107,9 @@ def main():
         return 130
     except KeyError:
         print("実行が見つかりません。", file=sys.stderr)
+        return 1
+    except sqlite3.Error as error:
+        print(f"実行記録を開けません（{args.db}）: {error}", file=sys.stderr)
         return 1
     except (OSError, ValueError, RuntimeError) as error:
         print(error, file=sys.stderr)

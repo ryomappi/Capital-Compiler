@@ -19,7 +19,7 @@ python3 -m backend worker --once
 python3 -m backend show RUN_ID
 ```
 
-`serve` はワーカーも起動します。別プロセスのワーカーを監視する場合は `serve --no-worker` を使います。実行記録は `.capital/state.sqlite3` に保存します。先頭の `--db FILE` で別の実行記録を指定できます。
+`serve` はワーカーも起動します。別プロセスのワーカーを監視する場合は `serve --no-worker` を使います。実行記録は `~/.local/state/capital-compiler/state.sqlite3` に保存します。`XDG_STATE_HOME` を設定している場合はその下に保存します。先頭の `--db FILE` で別の実行記録を指定できます。
 
 ## GitHub Issue を実行する
 
