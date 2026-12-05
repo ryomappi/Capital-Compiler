@@ -1,1 +1,8 @@
-{"name":"capitalcompiler","private":true,"scripts":{"dev":"python3 -m backend serve","start":"python3 -m backend serve"}}
+{
+  "name": "capitalcompiler",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m backend serve",
+    "start": "python3 -m backend serve"
+  }
+}
