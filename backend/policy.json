@@ -1,0 +1,10 @@
+{
+  "version": "robotics-1.0",
+  "max_ltc_bps": 8000,
+  "min_stress_dscr_bps": 11500,
+  "min_stream_months": 24,
+  "min_uptime_bps": 9500,
+  "max_overdue_days": 30,
+  "concentration_watch_bps": 5000,
+  "scenarios": {"base": 0, "downside": 2000, "severe": 3500}
+}

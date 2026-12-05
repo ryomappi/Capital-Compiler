@@ -1,0 +1,6 @@
+[project]
+name = "capital-compiler"
+version = "0.1.0"
+description = "Robotics deployment underwriting and diligence factory"
+requires-python = ">=3.11"
+dependencies = ["pypdf>=6.1,<8"]

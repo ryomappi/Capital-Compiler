@@ -1,0 +1,39 @@
+{
+  "terms": {
+    "name": "Relay Automation",
+    "project": "検収済み仕分けフリート",
+    "customer": "Meridian Logistics",
+    "program": "stream",
+    "requested": 1100000,
+    "rate": 10,
+    "as_of": "2026-12-01",
+    "holdback": 10
+  },
+  "documents": [
+    {
+      "kind": "contract",
+      "name": "deployment-agreement.txt",
+      "text": "# Relay Automation / 顧客契約の確認記録\ncustomer: Meridian Logistics\nsigned: true\ncommercial: true\nassignable: true\ntermination_protected: true\nunits: 24\nmonths: 36\nhardware: 1800\nservice: 300\n"
+    },
+    {
+      "kind": "acceptance",
+      "name": "acceptance-register.csv",
+      "text": "unit_id,customer,accepted_on\nAMR-001,Meridian Logistics,2026-11-12\nAMR-002,Meridian Logistics,2026-11-12\nAMR-003,Meridian Logistics,2026-11-12\nAMR-004,Meridian Logistics,2026-11-12\nAMR-005,Meridian Logistics,2026-11-12\nAMR-006,Meridian Logistics,2026-11-12\nAMR-007,Meridian Logistics,2026-11-12\nAMR-008,Meridian Logistics,2026-11-12\nAMR-009,Meridian Logistics,2026-11-12\nAMR-010,Meridian Logistics,2026-11-12\nAMR-011,Meridian Logistics,2026-11-12\nAMR-012,Meridian Logistics,2026-11-12\nAMR-013,Meridian Logistics,2026-11-12\nAMR-014,Meridian Logistics,2026-11-12\nAMR-015,Meridian Logistics,2026-11-12\nAMR-016,Meridian Logistics,2026-11-12\nAMR-017,Meridian Logistics,2026-11-12\nAMR-018,Meridian Logistics,2026-11-12\nAMR-019,Meridian Logistics,2026-11-12\nAMR-020,Meridian Logistics,2026-11-12\nAMR-021,Meridian Logistics,2026-11-12\nAMR-022,Meridian Logistics,2026-11-12\nAMR-023,Meridian Logistics,2026-11-12\nAMR-024,Meridian Logistics,2026-11-12\n"
+    },
+    {
+      "kind": "fleet",
+      "name": "fleet-telemetry.csv",
+      "text": "unit_id,site,uptime_pct,utilization_pct\nAMR-001,DC-East,98.1,67\nAMR-002,DC-East,98.2,68\nAMR-003,DC-East,98.3,69\nAMR-004,DC-East,98.4,70\nAMR-005,DC-East,98.5,71\nAMR-006,DC-East,98.6,72\nAMR-007,DC-East,98.7,73\nAMR-008,DC-East,98.8,74\nAMR-009,DC-East,98.0,75\nAMR-010,DC-East,98.1,76\nAMR-011,DC-East,98.2,77\nAMR-012,DC-East,98.3,66\nAMR-013,DC-East,98.4,67\nAMR-014,DC-East,98.5,68\nAMR-015,DC-East,98.6,69\nAMR-016,DC-East,98.7,70\nAMR-017,DC-East,98.8,71\nAMR-018,DC-East,98.0,72\nAMR-019,DC-East,98.1,73\nAMR-020,DC-East,98.2,74\nAMR-021,DC-East,98.3,75\nAMR-022,DC-East,98.4,76\nAMR-023,DC-East,98.5,77\nAMR-024,DC-East,98.6,66\n"
+    },
+    {
+      "kind": "credit",
+      "name": "credit-review.json",
+      "text": "{\n  \"customer\": \"Meridian Logistics\",\n  \"current_assets\": 18000000,\n  \"current_liabilities\": 9500000,\n  \"overdue_days\": 0,\n  \"cash_equity\": 400000,\n  \"monthly_opex\": 6000,\n  \"concentration\": 36\n}\n"
+    },
+    {
+      "kind": "security",
+      "name": "security-and-servicing.txt",
+      "text": "担保・保守契約の確認記録\nfirst_lien: true\ncontinuity: true\nrecovery: true\nclear_title: true\n"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Build cost, equity and downside coverage",
+    "module": "backend",
+    "args": [
+      "review",
+      "{case.json}"
+    ],
+    "fixtures": {
+      "case.json": {
+        "terms": {
+          "name": "Fixture OEM",
+          "customer": "Fixture Warehouse",
+          "project": "Synthetic two-robot deployment",
+          "program": "build",
+          "requested": 800,
+          "rate": 0,
+          "as_of": "2026-12-01",
+          "tenor": 4
+        },
+        "documents": [
+          {
+            "kind": "contract",
+            "name": "contract.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"signed\": true, \"commercial\": true, \"assignable\": true, \"termination_protected\": true, \"units\": 2, \"months\": 24, \"hardware\": 100, \"service\": 50}"
+          },
+          {
+            "kind": "fleet",
+            "name": "telemetry.csv",
+            "text": "unit_id,site,uptime_pct,utilization_pct\nA,WH1,99,62\nB,WH1,96,58\n"
+          },
+          {
+            "kind": "credit",
+            "name": "financial.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"current_assets\": 1000, \"current_liabilities\": 500, \"overdue_days\": 0, \"concentration\": 25, \"cash_equity\": 200, \"monthly_opex\": 10}"
+          },
+          {
+            "kind": "security",
+            "name": "continuity.json",
+            "text": "{\"first_lien\": true, \"recovery\": true, \"continuity\": true}"
+          },
+          {
+            "kind": "bom",
+            "name": "items.csv",
+            "text": "category,item,quantity,unit_cost\nrobot,Carrier,2,500\n"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "/verdict": "ready",
+      "/economics/max_advance": 80000,
+      "/economics/own_funds": 20000,
+      "/economics/payment": 20000,
+      "/economics/scenarios/1/dscr_bps": 11500,
+      "/economics/schedule/3/balance": 0,
+      "/economics/screened_request": 80000
+    }
+  },
+  {
+    "name": "Accepted fixed hardware excludes service fees",
+    "module": "backend",
+    "args": [
+      "review",
+      "{case.json}"
+    ],
+    "fixtures": {
+      "case.json": {
+        "terms": {
+          "name": "Fixture OEM",
+          "customer": "Fixture Warehouse",
+          "project": "Synthetic two-robot deployment",
+          "program": "stream",
+          "requested": 4000,
+          "rate": 0,
+          "as_of": "2026-12-01",
+          "holdback": 10
+        },
+        "documents": [
+          {
+            "kind": "contract",
+            "name": "contract.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"signed\": true, \"commercial\": true, \"assignable\": true, \"termination_protected\": true, \"units\": 2, \"months\": 24, \"hardware\": 100, \"service\": 50}"
+          },
+          {
+            "kind": "fleet",
+            "name": "telemetry.csv",
+            "text": "unit_id,site,uptime_pct,utilization_pct\nA,WH1,99,62\nB,WH1,96,58\n"
+          },
+          {
+            "kind": "credit",
+            "name": "financial.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"current_assets\": 1000, \"current_liabilities\": 500, \"overdue_days\": 0, \"concentration\": 25, \"cash_equity\": 200, \"monthly_opex\": 10}"
+          },
+          {
+            "kind": "security",
+            "name": "continuity.json",
+            "text": "{\"first_lien\": true, \"recovery\": true, \"continuity\": true, \"clear_title\": true}"
+          },
+          {
+            "kind": "acceptance",
+            "name": "accepted.csv",
+            "text": "unit_id,customer,accepted_on\nA,Fixture Warehouse,2026-11-01\nB,Fixture Warehouse,2026-11-15\n"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "/verdict": "ready",
+      "/economics/remaining_payments": 480000,
+      "/economics/purchase": 480000,
+      "/economics/deferred": 48000,
+      "/economics/accepted_units": 2,
+      "/economics/accepted_upfront": 432000,
+      "/economics/screened_request": 400000
+    }
+  },
+  {
+    "name": "Future acceptance excluded at cut-off",
+    "module": "backend",
+    "args": [
+      "review",
+      "{case.json}"
+    ],
+    "fixtures": {
+      "case.json": {
+        "terms": {
+          "name": "Fixture OEM",
+          "customer": "Fixture Warehouse",
+          "project": "Synthetic two-robot deployment",
+          "program": "stream",
+          "requested": 4000,
+          "rate": 0,
+          "as_of": "2026-12-01",
+          "holdback": 10
+        },
+        "documents": [
+          {
+            "kind": "contract",
+            "name": "contract.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"signed\": true, \"commercial\": true, \"assignable\": true, \"termination_protected\": true, \"units\": 2, \"months\": 24, \"hardware\": 100, \"service\": 50}"
+          },
+          {
+            "kind": "fleet",
+            "name": "telemetry.csv",
+            "text": "unit_id,site,uptime_pct,utilization_pct\nA,WH1,99,62\nB,WH1,96,58\n"
+          },
+          {
+            "kind": "credit",
+            "name": "financial.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"current_assets\": 1000, \"current_liabilities\": 500, \"overdue_days\": 0, \"concentration\": 25, \"cash_equity\": 200, \"monthly_opex\": 10}"
+          },
+          {
+            "kind": "security",
+            "name": "continuity.json",
+            "text": "{\"first_lien\": true, \"recovery\": true, \"continuity\": true, \"clear_title\": true}"
+          },
+          {
+            "kind": "acceptance",
+            "name": "accepted.csv",
+            "text": "unit_id,customer,accepted_on\nA,Fixture Warehouse,2026-11-01\nB,Fixture Warehouse,2026-12-15\n"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "/verdict": "exception",
+      "/economics/accepted_units": 1,
+      "/economics/accepted_upfront": 216000,
+      "/economics/screened_request": 0
+    }
+  },
+  {
+    "name": "Missing financial evidence defers the decision",
+    "module": "backend",
+    "args": [
+      "review",
+      "{case.json}"
+    ],
+    "fixtures": {
+      "case.json": {
+        "terms": {
+          "name": "Fixture OEM",
+          "customer": "Fixture Warehouse",
+          "project": "Synthetic two-robot deployment",
+          "program": "build",
+          "requested": 800,
+          "rate": 0,
+          "as_of": "2026-12-01",
+          "tenor": 4
+        },
+        "documents": [
+          {
+            "kind": "contract",
+            "name": "contract.json",
+            "text": "{\"customer\": \"Fixture Warehouse\", \"signed\": true, \"commercial\": true, \"assignable\": true, \"termination_protected\": true, \"units\": 2, \"months\": 24, \"hardware\": 100, \"service\": 50}"
+          },
+          {
+            "kind": "fleet",
+            "name": "telemetry.csv",
+            "text": "unit_id,site,uptime_pct,utilization_pct\nA,WH1,99,62\nB,WH1,96,58\n"
+          },
+          {
+            "kind": "security",
+            "name": "continuity.json",
+            "text": "{\"first_lien\": true, \"recovery\": true, \"continuity\": true}"
+          },
+          {
+            "kind": "bom",
+            "name": "items.csv",
+            "text": "category,item,quantity,unit_cost\nrobot,Carrier,2,500\n"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "/verdict": "missing",
+      "/economics/scenarios": [],
+      "/economics/screened_request": 0
+    }
+  }
+]

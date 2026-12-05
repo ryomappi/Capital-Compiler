@@ -1,0 +1,39 @@
+{
+  "terms": {
+    "name": "Atlas Robotics",
+    "project": "物流センター向け搬送ロボット",
+    "customer": "Harbor Retail",
+    "program": "build",
+    "requested": 1600000,
+    "rate": 13,
+    "as_of": "2026-12-01",
+    "tenor": 36
+  },
+  "documents": [
+    {
+      "kind": "contract",
+      "name": "deployment-agreement.txt",
+      "text": "# Atlas Robotics / 顧客契約の確認記録\ncustomer: Harbor Retail\nsigned: true\ncommercial: true\nassignable: true\ntermination_protected: true\nunits: 60\nmonths: 60\nhardware: 1400\nservice: 100\n"
+    },
+    {
+      "kind": "bom",
+      "name": "build-costs.csv",
+      "text": "category,item,quantity,unit_cost\nrobot,AMR base unit,60,29000\nequipment,Charging and network,1,160000\ninstallation,Site integration,1,100000\n"
+    },
+    {
+      "kind": "fleet",
+      "name": "fleet-telemetry.csv",
+      "text": "unit_id,site,uptime_pct,utilization_pct\nAMR-001,DC-East,98.1,67\nAMR-002,DC-East,98.2,68\nAMR-003,DC-East,98.3,69\nAMR-004,DC-East,98.4,70\nAMR-005,DC-East,98.5,71\n"
+    },
+    {
+      "kind": "credit",
+      "name": "credit-review.json",
+      "text": "{\n  \"customer\": \"Harbor Retail\",\n  \"current_assets\": 18000000,\n  \"current_liabilities\": 9500000,\n  \"overdue_days\": 0,\n  \"cash_equity\": 400000,\n  \"monthly_opex\": 6000,\n  \"concentration\": 64\n}\n"
+    },
+    {
+      "kind": "security",
+      "name": "security-and-servicing.txt",
+      "text": "担保・保守契約の確認記録\nfirst_lien: true\ncontinuity: true\nrecovery: true\n"
+    }
+  ]
+}
